@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Builds
+build/
+dist/
+coverage/
+
+# Environment files (never commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Experiment / stimuli / participant data — intentionally NOT shared in this repo.
+# The app reads expert/src/data/study2_new.json; supply your own (see SCHEMA.md).
+# The committed study2_new.json is an EMPTY placeholder so the build succeeds.
+expert/src/data/*.json
+!expert/src/data/study2_new.json
+!expert/src/data/study2_new.schema.json
+expert/src/data/*.csv
+db.json
+data/*.csv
+data/output/
+
+# Firebase
+firebase-function/**/.runtimeconfig.json
+firebase-function/**/serviceAccount*.json
+.firebase/
+*-debug.log
+
+# OS / editor
+.DS_Store
+*.log
+npm-debug.log*
+.vscode/
+.idea/

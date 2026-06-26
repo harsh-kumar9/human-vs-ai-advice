@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "study2_new",
+  "description": "Stimuli for the expert-rater advice-comparison interface. No real data is shipped; supply your own file matching this schema.",
+  "type": "object",
+  "required": ["posts"],
+  "properties": {
+    "posts": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "body", "comments"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "body": { "type": "string" },
+          "comments": {
+            "type": "object",
+            "required": [
+              "interv1_best_human",
+              "interv2_best_human",
+              "interv1_gpt4o",
+              "interv2_gpt4o"
+            ],
+            "properties": {
+              "interv1_best_human": { "type": "string" },
+              "interv2_best_human": { "type": "string" },
+              "interv1_gpt4o": { "type": "string" },
+              "interv2_gpt4o": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

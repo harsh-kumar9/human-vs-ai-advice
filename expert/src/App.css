@@ -1,0 +1,593 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #0056A4; /* Matches the blue background from your design */
+  color: #333;
+  height: 100vh;
+}
+
+.App {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: left; /* Adjust text alignment for the content */
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #ffffff; /* White background for the content box */
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 600px; /* Constrain width */
+  width: 90%; /* Responsive width */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Adds a subtle shadow */
+  color: #333; /* Text color */
+  overflow-y: auto; /* Allows scrolling */
+  max-height: 80vh; /* Prevents overflowing off-screen */
+}
+
+
+.response-input {
+  width: 90%; /* Adjust width to fit the container */
+  max-width: 600px; /* Prevent it from becoming too wide */
+  margin: 10px auto;
+  padding: 10px;
+  font-size: 1em;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  font-size: 1.5em;
+  margin-bottom: 1em;
+  font-weight: bold;
+}
+
+h2 {
+  font-weight: bold;
+}
+
+p, li {
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+ul {
+  padding-left: 1.5em; /* Indentation for list items */
+}
+
+/* Likert scale container */
+.likert-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.likert-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.likert-label {
+  flex: 1; /* Ensures alignment of labels */
+  text-align: left;
+  font-size: 1em;
+}
+
+.likert-options {
+  display: flex;
+  gap: 15px; /* Space between radio buttons */
+}
+
+.likert-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9em;
+}
+
+.likert-option input[type="radio"] {
+  margin: 5px 0;
+  cursor: pointer;
+}
+
+
+.App-link {
+  color: #0056A4; /* Ensure the links match the blue theme */
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.responses-container, .rankings-container {
+  width: 100%; /* Ensures both sections take up full width */
+  max-width: 600px; /* Matches the max-width of the response section */
+  margin: 0 auto; /* Centers the content */
+  box-sizing: border-box;
+}
+
+.response-box {
+  width: 100%;
+  max-width: 600px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-align: left;
+  background-color: #f9f9f9;
+  transition: background-color 0.3s ease;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  max-height: 60vh; /* Ensures text doesn't overflow */
+  overflow-y: auto; /* Enables scrolling */
+  position: relative;
+}
+
+.vertical-divider {
+  width: 1px;
+  background-color: #ccc;
+  height: 100%;
+  margin: 0 10px;
+}
+
+/* Specific styles for CompareResponses component */
+.compare-responses-container {
+  padding-top: 20px; /* Add space at the top to prevent cut-off */
+  margin: 0 auto; /* Center horizontally */
+  width: 90%; /* Ensure responsiveness */
+  max-width: 600px; /* Constrain width for readability */
+  box-sizing: border-box; /* Include padding in width calculation */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center content inside the box */
+}
+
+.responses-container {
+  display: flex;
+  flex-direction: column; /* Stack boxes vertically */
+  gap: 20px; /* Add space between boxes */
+  width: 100%; /* Match width of the parent */
+  margin: 0 auto; /* Center the container */
+  box-sizing: border-box; /* Include padding in width */
+}
+
+
+.rankings-container .response-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rankings-container .response-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1em; /* Keep consistent font size */
+  padding: 10px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-align: left;
+  transition: background-color 0.3s ease;
+  word-wrap: break-word;
+  box-sizing: border-box;
+}
+
+/* Styling for the placement labels (1st place, 2nd place, etc.) */
+.rankings-container .placement-label {
+  font-weight: bold; /* Keep "1st place" non-italicized */
+}
+
+/* Italicize the response text inside ranking section */
+.rankings-container .response-text {
+  font-style: italic;
+  color: #333; /* Match the styling from response section */
+}
+
+/* Styling for the draggable icon (↕) */
+.rankings-container .drag-icon {
+  font-size: 1.2em;
+  cursor: grab;
+  margin-right: 10px; /* Space between icon and text */
+}
+
+
+
+
+/* Ensure ranking box elements are aligned properly */
+.ranking-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Space items evenly */
+  padding: 10px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-align: left;
+  transition: background-color 0.3s ease;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  width: 100%; /* Ensure it fills the available space */
+}
+
+/* Ensures rank labels are left-aligned and bold */
+.placement-label {
+  font-weight: bold;
+  flex: 0 0 50px; /* Fixed width for consistent alignment */
+}
+
+/* Ensures response text is italicized */
+.response-text {
+  font-style: italic;
+  flex: 1; /* Takes up remaining space */
+}
+
+/* Positions drag icon at the far right */
+.drag-icon {
+  font-size: 1.2em;
+  cursor: grab;
+  margin-left: auto; /* Pushes it to the far right */
+}
+
+/* Add spacing between all response boxes */
+.response-box {
+  margin-bottom: 5px; /* Adds spacing between ranking and view boxes */
+}
+
+/* Black border around the ranking section */
+.rankings-container {
+  border: 2px solid black; /* Clear boundary for drag-and-drop area */
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* Ensures ranking box elements are aligned properly */
+.ranking-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-align: left;
+  transition: background-color 0.3s ease;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Ensures rank labels are left-aligned and bold */
+.placement-label {
+  font-weight: bold;
+  flex: 0 0 50px;
+}
+
+/* Ensures response text is italicized */
+.response-text {
+  font-style: italic;
+  flex: 1; /* Takes up remaining space */
+}
+
+/* Positions drag icon at the far right */
+.drag-icon {
+  font-size: 1.2em;
+  cursor: grab;
+  margin-left: auto;
+}
+
+.outline {
+  outline: 1px black;
+}
+
+.likert-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.likert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.likert-label {
+  flex: 0 0 30%;  /* Occupies ~30% of the width */
+  font-size: 1em;
+  text-align: left;
+}
+
+.likert-options {
+  display: flex;
+  flex: 1;
+  justify-content: space-around; /* Distributes radio buttons evenly */
+  gap: 15px;
+}
+
+.likert-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.likert-option input[type="radio"] {
+  margin: 5px 0;
+  cursor: pointer;
+}
+
+
+
+/* Style the AI selection options to match ranking */
+.ai-option {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+/* Add left padding to checkbox labels */
+.ai-label {
+  padding-left: 10px;
+}
+
+/* AI-Generated Question Styling */
+.ai-question-title {
+  color: #666;
+  font-size: 1em;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.ai-question-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.response-box.ai-option {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.ai-checkbox {
+  margin-right: 10px;
+  transform: scale(1.2); /* Slightly larger checkbox */
+}
+
+.ai-response-text {
+  font-size: 1em;
+  font-style: italic;
+  flex: 1;
+}
+
+.response-box.expanded {
+  max-height: 100vh; /* Allow full height if needed */
+  overflow-y: auto; /* Enable scrolling */
+  position: relative; /* Ensure proper positioning */
+  padding-top: 10px; /* Add space at the top */
+}
+
+/* Increase spacing between Yes and No radio buttons */
+.professionalQuestion label {
+  display: block; /* Ensures each option is on its own line */
+  margin-bottom: 10px; /* Adds spacing between options */
+}
+
+.radio-spacing {
+  display: block;
+  margin-bottom: 10px; /* Adds space between Yes/No */
+}
+
+/* Slider Styling */
+.slider {
+  width: 100%;
+  margin: 10px 0;
+}
+
+/* Likert Scale Styling */
+.likert-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.likert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.likert-label {
+  flex: 0 0 30%;
+  font-size: 1em;
+  text-align: left;
+}
+
+.likert-options {
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+  gap: 15px;
+}
+
+.likert-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.likert-option input[type="radio"] {
+  margin: 5px 0;
+  cursor: pointer;
+}
+.radio-group {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.radio-group label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+
+.likert-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.likert-container-ai {
+  display: flex;
+  flex-direction: row; /* Ensures horizontal layout */
+  gap: 15px;
+  align-items: center;
+}
+
+.likert-options {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 600px;
+  gap: 25px; /* Increased spacing between options */
+  flex-direction: row; /* Ensures text is beside the radio button */
+
+}
+
+.likert-option {
+  display: flex;
+  align-items: center;
+  font-size: 1em;
+  flex-direction: row; /* Ensures text is beside the radio button */
+  gap: 8px; /* Space between radio button and label */
+
+}
+
+.likert-option input[type="radio"] {
+  margin-bottom: 8px; /* ✅ Increased spacing between selection box and text */
+  cursor: pointer;
+}
+.slider-wrapper {
+  position: relative;
+  width: 100%;
+  padding: 0 0 40px 0; /* no horizontal padding */
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.slider-input {
+  width: 100%;
+  margin-top: 10px;
+  appearance: none;
+  height: 6px;
+  border-radius: 5px;
+  background: #ccc;
+  outline: none;
+}
+
+.slider-input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #888;
+  cursor: pointer;
+  margin-top: -6px;
+}
+
+.slider-input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #888;
+  cursor: pointer;
+}
+
+.age-tooltip {
+  position: absolute;
+  transform: translateX(-50%);
+  top: -25px;
+  background-color: #444;
+  color: white;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.slider-labels {
+  position: absolute;
+  width: 100%;
+  top: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #555;
+  pointer-events: none;
+  padding: 0 8px;
+}
+
+.slider-labels span {
+  flex: 1;
+  text-align: center;
+}
+
+.expandable-box {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.expand-toggle {
+  background-color: #f0f0f0;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.scenario-content {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-left: 4px solid #ccc;
+  border-radius: 5px;
+}
